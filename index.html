@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>简易 ToDo List</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <div>
+        <h1>ToDo List</h1>
+        <p>分类视图，方便把不同任务放在不同区域</p>
+      </div>
+    </header>
+
+    <main class="app-layout">
+      <aside class="category-panel">
+        <div class="category-header">
+          <h2>分类</h2>
+          <p>选择一个区域查看任务</p>
+        </div>
+
+        <div id="categoryList" class="category-list"></div>
+
+        <div class="category-add-panel">
+          <input id="newCategoryInput" type="text" placeholder="新增分类名称" />
+          <button id="addCategoryButton" type="button">新增</button>
+        </div>
+
+        <div class="category-summary">
+          <p>当前分类：<strong id="categoryName">工作</strong></p>
+          <p>共 <strong id="categoryCount">0</strong> 个任务</p>
+        </div>
+      </aside>
+
+      <section class="task-panel">
+        <section class="task-input-panel">
+          <input id="taskInput" type="text" placeholder="输入待办事项，按回车添加" />
+          <select id="categorySelect"></select>
+          <button id="addButton">添加</button>
+        </section>
+
+        <section class="task-stats">
+          <span id="remainingCount">0</span> 项待完成
+        </section>
+
+        <p class="task-order-note">拖拽任务模块可以调整显示顺序，帮助你更好地组织流程。</p>
+
+        <div id="taskList" class="task-list"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
